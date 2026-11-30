@@ -8,8 +8,6 @@ services:
       POSTGRES_PASSWORD: ${DB_PASS}
       POSTGRES_DB: ${DB_NAME}
       POSTGRES_USER: ${DB_USER}
-    volumes:
-      - postgres-data:/var/lib/postgres
     networks:
       - imsi-2026
     healthcheck:
