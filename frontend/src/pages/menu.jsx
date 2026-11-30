@@ -1,18 +1,38 @@
 
 import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { bebidas, comidas } from "../services/produtoService";
 import { adicionarProduto } from "../services/carrinhoService";
 import { IoArrowBack } from "react-icons/io5";
 import "../styles/menu.css";
 
 export default function Menu() {
+    const location = useLocation();
+
+    // Recebe a categoria enviada pela página Home
+    const [categoria, setCategoria] = useState(
+        location.state?.categoria === "bebidas"
+            ? "bebidas"
+            : "comidas"
+    );
+
     const [listaBebidas, setListaBebidas] = useState([]);
     const [listaComidas, setListaComidas] = useState([]);
-    const [categoria, setCategoria] = useState("comidas");
     const [carregando, setCarregando] = useState(true);
     const [erro, setErro] = useState("");
     const [adicionando, setAdicionando] = useState(null);
 
+    // Atualiza a categoria quando receber uma nova navegação
+    useEffect(() => {
+        if (
+            location.state?.categoria === "bebidas" ||
+            location.state?.categoria === "comidas"
+        ) {
+            setCategoria(location.state.categoria);
+        }
+    }, [location.state]);
+
+    // Busca os produtos do banco
     useEffect(() => {
         async function buscarMenu() {
             try {
@@ -23,6 +43,7 @@ export default function Menu() {
 
                 setListaBebidas(resBebidas.data);
                 setListaComidas(resComidas.data);
+
             } catch (error) {
                 console.error("Erro ao buscar o menu:", error);
                 setErro("Não foi possível carregar o menu.");
@@ -34,10 +55,12 @@ export default function Menu() {
         buscarMenu();
     }, []);
 
+    // Adiciona produto ao carrinho
     async function handleAdicionar(produto) {
         try {
-            // Recupera os dados do cliente
-            const cliente = JSON.parse(localStorage.getItem("cliente"));
+            const cliente = JSON.parse(
+                localStorage.getItem("cliente")
+            );
 
             if (!cliente) {
                 alert("Faça login para adicionar produtos ao carrinho.");
@@ -46,7 +69,6 @@ export default function Menu() {
 
             setAdicionando(produto.id_produto);
 
-            // Adiciona o produto ao carrinho
             await adicionarProduto({
                 id_cliente: cliente.id_cliente,
                 id_produto: produto.id_produto,
@@ -77,14 +99,20 @@ export default function Menu() {
 
     return (
         <main className="menu-page">
-            <button onClick={() => window.history.back()}>
+
+            <button
+                type="button"
+                onClick={() => window.history.back()}
+            >
                 <IoArrowBack />
             </button>
 
             <h1>Nosso Menu</h1>
 
             <div className="menu-categorias">
+
                 <button
+                    type="button"
                     className={categoria === "comidas" ? "ativo" : ""}
                     onClick={() => setCategoria("comidas")}
                 >
@@ -92,20 +120,33 @@ export default function Menu() {
                 </button>
 
                 <button
+                    type="button"
                     className={categoria === "bebidas" ? "ativo" : ""}
                     onClick={() => setCategoria("bebidas")}
                 >
                     Bebidas
                 </button>
+
             </div>
 
             <section className="menu-section">
+
                 {categoria === "comidas" ? (
+
                     <div className="menu-lista">
+
                         {listaComidas.map((comida) => (
-                            <article className="menu-item" key={comida.id}>
-                                <img src={comida.imagem} alt={comida.nome} />
+                            <article
+                                className="menu-item"
+                                key={comida.id}
+                            >
+                                <img
+                                    src={comida.imagem}
+                                    alt={comida.nome}
+                                />
+
                                 <h3>{comida.nome}</h3>
+
                                 <p>{comida.descricao}</p>
 
                                 <p>
@@ -113,8 +154,11 @@ export default function Menu() {
                                 </p>
 
                                 <button
+                                    type="button"
                                     onClick={() => handleAdicionar(comida)}
-                                    disabled={adicionando === comida.id_produto}
+                                    disabled={
+                                        adicionando === comida.id_produto
+                                    }
                                 >
                                     {adicionando === comida.id_produto
                                         ? "Adicionando..."
@@ -122,13 +166,25 @@ export default function Menu() {
                                 </button>
                             </article>
                         ))}
+
                     </div>
+
                 ) : (
+
                     <div className="menu-lista">
+
                         {listaBebidas.map((bebida) => (
-                            <article className="menu-item" key={bebida.id}>
-                                <img src={bebida.imagem} alt={bebida.nome} />
+                            <article
+                                className="menu-item"
+                                key={bebida.id}
+                            >
+                                <img
+                                    src={bebida.imagem}
+                                    alt={bebida.nome}
+                                />
+
                                 <h3>{bebida.nome}</h3>
+
                                 <p>{bebida.descricao}</p>
 
                                 <p>
@@ -136,8 +192,11 @@ export default function Menu() {
                                 </p>
 
                                 <button
+                                    type="button"
                                     onClick={() => handleAdicionar(bebida)}
-                                    disabled={adicionando === bebida.id_produto}
+                                    disabled={
+                                        adicionando === bebida.id_produto
+                                    }
                                 >
                                     {adicionando === bebida.id_produto
                                         ? "Adicionando..."
@@ -145,9 +204,13 @@ export default function Menu() {
                                 </button>
                             </article>
                         ))}
+
                     </div>
+
                 )}
+
             </section>
+
         </main>
     );
 }

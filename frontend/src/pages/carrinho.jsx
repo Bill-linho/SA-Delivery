@@ -2,11 +2,13 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { IoArrowBack, IoTrashOutline } from "react-icons/io5";
+
 import {
     listarCarrinho,
     alterarQuantidade as alterarQuantidadeAPI,
     removerProduto,
 } from "../services/carrinhoService";
+
 import "../styles/carrinho.css";
 
 export default function Carrinho() {
@@ -53,7 +55,6 @@ export default function Carrinho() {
 
         const novaQuantidade = produto.quantidade + valor;
 
-        // Não permite quantidade menor que 1
         if (novaQuantidade < 1) return;
 
         try {
@@ -79,7 +80,7 @@ export default function Carrinho() {
         }
     }
 
-    // Soma o valor de todos os produtos
+    // Calcula o total
     const total = produtos.reduce(
         (soma, produto) =>
             soma + Number(produto.preco) * produto.quantidade,
@@ -92,6 +93,7 @@ export default function Carrinho() {
         0
     );
 
+    // Formata os valores em reais
     function formatarPreco(valor) {
         return Number(valor).toLocaleString("pt-BR", {
             style: "currency",
@@ -108,6 +110,7 @@ export default function Carrinho() {
 
             <header className="carrinho-header">
                 <button
+                    type="button"
                     className="carrinho-voltar"
                     onClick={() => window.history.back()}
                 >
@@ -130,7 +133,10 @@ export default function Carrinho() {
                     <h2>Seu carrinho está vazio</h2>
                     <p>Adicione alguns produtos do nosso menu!</p>
 
-                    <button onClick={() => window.history.back()}>
+                    <button
+                        type="button"
+                        onClick={() => window.history.back()}
+                    >
                         Voltar ao menu
                     </button>
                 </section>
@@ -160,8 +166,10 @@ export default function Carrinho() {
                                     </strong>
 
                                     <div className="carrinho-item-acoes">
+
                                         <div className="carrinho-quantidade">
                                             <button
+                                                type="button"
                                                 onClick={() =>
                                                     alterarQuantidade(
                                                         produto.id_item,
@@ -176,6 +184,7 @@ export default function Carrinho() {
                                             <span>{produto.quantidade}</span>
 
                                             <button
+                                                type="button"
                                                 onClick={() =>
                                                     alterarQuantidade(
                                                         produto.id_item,
@@ -188,6 +197,7 @@ export default function Carrinho() {
                                         </div>
 
                                         <button
+                                            type="button"
                                             className="carrinho-remover"
                                             onClick={() =>
                                                 removerItem(produto.id_item)
@@ -196,6 +206,7 @@ export default function Carrinho() {
                                         >
                                             <IoTrashOutline />
                                         </button>
+
                                     </div>
                                 </div>
 
@@ -228,11 +239,13 @@ export default function Carrinho() {
                         </div>
 
                         <button
+                            type="button"
                             className="carrinho-finalizar"
                             onClick={() => navigate("/pagamento")}
                         >
                             Continuar para pagamento
                         </button>
+
                     </aside>
 
                 </div>

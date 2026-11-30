@@ -1,0 +1,163 @@
+
+.perfil-page {
+    min-height: 100vh;
+    background: #fff5ef;
+}
+
+.perfil-container {
+    min-height: calc(100vh - 90px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 50px 20px;
+    box-sizing: border-box;
+}
+
+.perfil-card {
+    width: 100%;
+    max-width: 650px;
+    background: #fff;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+}
+
+.perfil-topo {
+    text-align: center;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #eee;
+}
+
+.perfil-avatar {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, #cf001e, #fa3d20);
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+}
+
+.perfil-topo h1 {
+    color: #c90025;
+    margin-bottom: 8px;
+}
+
+.perfil-topo p {
+    color: #666;
+}
+
+.perfil-dados {
+    padding: 20px 0;
+}
+
+.perfil-dados h2,
+.perfil-saldo h2 {
+    color: #c90025;
+    margin-bottom: 20px;
+}
+
+.perfil-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 13px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.perfil-campo strong {
+    color: #555;
+    font-size: 14px;
+}
+
+.perfil-campo span {
+    color: #222;
+    overflow-wrap: anywhere;
+}
+
+.perfil-saldo {
+    background: #fff5ef;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.perfil-saldo h2 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.perfil-saldo strong {
+    color: #c90025;
+    font-size: 25px;
+}
+
+.perfil-acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.perfil-acoes button {
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.perfil-botao-menu {
+    background: linear-gradient(90deg, #cf001e, #fa3d20);
+    color: white;
+}
+
+.perfil-botao-sair {
+    background: #eee;
+    color: #333;
+}
+
+.perfil-acoes button:hover {
+    opacity: 0.88;
+}
+
+@media (max-width: 600px) {
+    .perfil-container {
+        padding: 25px 12px;
+    }
+
+    .perfil-card {
+        padding: 22px;
+    }
+}
+.perfil-card {
+    position: relative;
+}
+
+.perfil-voltar {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #c90025;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.perfil-voltar:hover {
+    background: #fa3d20;
+}

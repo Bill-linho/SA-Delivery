@@ -149,3 +149,27 @@
         flex-wrap: wrap;
     }
 }
+
+.carrinho-finalizar {
+    width: 100%;
+    padding: 14px 20px;
+    background: #333333 !important;
+    color: #ffffff !important;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    opacity: 1 !important;
+    transition: background 0.2s ease;
+}
+
+.carrinho-finalizar:hover {
+    background: #a34e2d !important;
+}
+
+.carrinho-finalizar:disabled {
+    opacity: 1 !important;
+    cursor: pointer;
+}
+

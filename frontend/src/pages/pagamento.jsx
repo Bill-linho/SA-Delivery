@@ -65,6 +65,11 @@ export default function Pagamento() {
         });
     }
 
+    // VOLTAR PARA A PÁGINA ANTERIOR
+    function voltarCarrinho() {
+        navigate(-1);
+    }
+
     async function handleFinalizar() {
         if (!endereco.trim()) {
             setErro("Informe o endereço de entrega.");
@@ -155,7 +160,10 @@ export default function Pagamento() {
                         </p>
                     )}
 
-                    <button onClick={() => navigate("/menu")}>
+                    <button
+                        type="button"
+                        onClick={() => navigate("/menu")}
+                    >
                         Voltar ao menu
                     </button>
                 </section>
@@ -167,7 +175,11 @@ export default function Pagamento() {
         <main className="pagamento-page">
 
             <header className="pagamento-header">
-                <button onClick={() => navigate("/carrinho")}>
+                <button
+                    type="button"
+                    onClick={voltarCarrinho}
+                    title="Voltar ao carrinho"
+                >
                     <IoArrowBack />
                 </button>
 
@@ -254,6 +266,7 @@ export default function Pagamento() {
                 </div>
 
                 <button
+                    type="button"
                     className="pagamento-confirmar"
                     onClick={handleFinalizar}
                     disabled={finalizando || produtos.length === 0}
